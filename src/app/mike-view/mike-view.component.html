@@ -1,0 +1,58 @@
+<h2>View Mike by ID</h2>
+
+@if (errorMessage) {
+<div style="color: red; margin-bottom: 10px;">
+  {{ errorMessage }}
+</div>
+}
+
+<div style="margin-bottom: 20px;">
+  <label>
+    Enter Mike ID:
+    <input type="number" [(ngModel)]="mikeId" placeholder="Enter ID" min="1" style="padding: 5px; margin-left: 5px;" />
+  </label>
+  <button (click)="onIdSubmit()" [disabled]="!mikeId" style="padding: 8px 15px; margin-left: 10px; cursor: pointer;">
+    Load Mike
+  </button>
+</div>
+
+@if (isLoading) {
+<p>Loading mike details...</p>
+} @else if (mike) {
+<div style="border: 1px solid #ccc; padding: 20px; border-radius: 5px; margin-top: 20px;">
+  <h3>Mike Details</h3>
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td style="padding: 8px; font-weight: bold; background-color: #f5f5f5;">ID:</td>
+      <td style="padding: 8px;">{{ mike.id }}</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; font-weight: bold; background-color: #f5f5f5;">Name:</td>
+      <td style="padding: 8px;">{{ mike.name }}</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; font-weight: bold; background-color: #f5f5f5;">Purchase Date:</td>
+      <td style="padding: 8px;">{{ mike.purchaseDate }}</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; font-weight: bold; background-color: #f5f5f5;">Quantity:</td>
+      <td style="padding: 8px;">{{ mike.qty }}</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; font-weight: bold; background-color: #f5f5f5;">Price:</td>
+      <td style="padding: 8px;">${{ mike.price }}</td>
+    </tr>
+  </table>
+
+  <div style="margin-top: 20px;">
+    <button (click)="editMike()" style="padding: 10px 20px; margin-right: 10px; cursor: pointer;">Edit Mike</button>
+    <button routerLink="/mikes" style="padding: 10px 20px; margin-right: 10px; cursor: pointer;">View All Mikes</button>
+    <button (click)="goBack()" style="padding: 10px 20px; cursor: pointer;">Back to Home</button>
+  </div>
+</div>
+} @else if (mikeId) {
+<p>No mike found with ID {{ mikeId }}.</p>
+}
+
+<br />
+<button routerLink="/" style="padding: 10px 20px; cursor: pointer;">Back to Home</button>

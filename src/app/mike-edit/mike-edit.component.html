@@ -1,0 +1,56 @@
+<h2>Edit Mike</h2>
+
+@if (isLoading) {
+<p>Loading mike details...</p>
+} @else {
+
+@if (errorMessage) {
+<div style="color: red; margin-bottom: 10px;">
+  {{ errorMessage }}
+</div>
+}
+
+<form #editMikeForm="ngForm" (ngSubmit)="onSubmit(editMikeForm)">
+  <div>
+    <label>
+      ID
+      <input name="id" [(ngModel)]="mike.id" disabled />
+    </label>
+  </div>
+
+  <div>
+    <label>
+      Name
+      <input name="name" [(ngModel)]="mike.name" required />
+    </label>
+  </div>
+
+  <div>
+    <label>
+      Purchase date
+      <input type="date" name="purchaseDate" [(ngModel)]="mike.purchaseDate" required />
+    </label>
+  </div>
+
+  <div>
+    <label>
+      Quantity
+      <input type="number" name="qty" [(ngModel)]="mike.qty" min="1" required />
+    </label>
+  </div>
+
+  <div>
+    <label>
+      Price
+      <input type="number" name="price" [(ngModel)]="mike.price" step="0.01" min="0" required />
+    </label>
+  </div>
+
+  <button type="submit" [disabled]="editMikeForm.invalid || isSaving">
+    {{ isSaving ? 'Saving...' : 'Save Changes' }}
+  </button>
+  <button type="button" (click)="goBack()" style="margin-left: 5px;">
+    Cancel
+  </button>
+</form>
+}
